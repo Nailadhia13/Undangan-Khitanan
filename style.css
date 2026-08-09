@@ -1,0 +1,590 @@
+/* =============================================
+   VARIABEL & RESET
+   ============================================= */
+:root {
+    --gold-1: #dfc26a;
+    --gold-2: #f3e5ad;
+    --gold-3: #b88a44;
+    --gold-4: #8b6914;
+    --gold-gradient: linear-gradient(135deg, #dfc26a, #f3e5ad, #b88a44, #8b6914);
+    --gold-gradient-h: linear-gradient(90deg, #dfc26a, #f3e5ad, #b88a44, #8b6914);
+    --maroon: #5a2e2e;
+    --maroon-dark: #3e1e1e;
+    --maroon-light: #7a4040;
+    --text-dark: #2d2d2d;
+    --text-mid: #555;
+    --bg-cream: #fdfbf7;
+    --bg-cream-dark: #f5efe3;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    min-height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background-color: #1a1a1a;
+    display: flex;
+    justify-content: center;
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =============================================
+   HALAMAN COVER — FULL MOBILE
+   ============================================= */
+
+/* Backdrop gelap di belakang (terlihat di desktop) */
+#cover-page {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 9999;
+    background: #1a1a1a; /* gelap = latar desktop */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+#cover-page.closing {
+    opacity: 0;
+    transform: scale(1.04);
+    pointer-events: none;
+}
+
+/* Card putih cream berbentuk "layar HP" */
+.cover-card {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    height: 100vh;          /* penuh di HP */
+    max-height: 100vh;
+    background: var(--bg-cream);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+}
+
+/* Ornamen atas & bawah cover — melekat di dalam card */
+.cover-bg-ornament {
+    position: absolute;
+    left: 0; width: 100%;
+    height: 14px;
+    background: var(--gold-gradient-h);
+}
+.cover-bg-ornament.top { top: 0; }
+.cover-bg-ornament.bottom { bottom: 0; }
+
+/* Konten dalam cover */
+.cover-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 28px 32px;
+    width: 100%;
+    max-width: 420px;
+    gap: 0;
+    overflow-y: auto;
+}
+
+.cover-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--maroon);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.cover-date {
+    font-size: 13px;
+    color: var(--gold-4);
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+/* Foto cover */
+.cover-photo-ring {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    padding: 5px;
+    background: var(--gold-gradient);
+    box-shadow: 0 6px 24px rgba(139, 105, 20, 0.35);
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.cover-photo-frame {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid white;
+    background: var(--bg-cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cover-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.cover-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--maroon);
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.cover-recipient {
+    font-size: 13px;
+    color: var(--text-mid);
+    text-align: center;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+/* Tombol Buka Undangan */
+#open-btn {
+    background: var(--maroon);
+    color: #fff;
+    border: none;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(90, 46, 46, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+#open-btn:active {
+    transform: scale(0.96);
+    box-shadow: 0 2px 8px rgba(90, 46, 46, 0.25);
+}
+
+.cover-note {
+    font-size: 11px;
+    color: #aaa;
+    text-align: center;
+    font-style: italic;
+}
+
+/* Garis emas dekoratif di bawah foto cover */
+.cover-inner::before {
+    content: '';
+    display: block;
+    order: 99;
+    width: 80%;
+    height: 1px;
+    background: var(--gold-gradient-h);
+    margin-top: 16px;
+    opacity: 0.5;
+}
+
+/* =============================================
+   HALAMAN UTAMA — UNDANGAN
+   ============================================= */
+#main-content {
+    width: 100%;
+    max-width: 480px;
+    background: var(--bg-cream);
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+    position: relative;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.content-wrapper {
+    padding: 32px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* =============================================
+   ANIMASI MASUK (SEPERTI PPT)
+   ============================================= */
+.section-block {
+    width: 100%;
+}
+
+/* State awal: tersembunyi */
+.section-block.anim {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* State visible setelah trigger JS */
+.section-block.anim.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =============================================
+   ORNAMEN TOP & BOTTOM
+   ============================================= */
+.ornament-top, .ornament-bottom {
+    width: 100%;
+    overflow: hidden;
+}
+
+.ornament-bar {
+    height: 14px;
+    background: var(--gold-gradient-h);
+}
+
+.ornament-zigzag {
+    height: 18px;
+    background:
+        linear-gradient(135deg, var(--bg-cream) 33.33%, transparent 33.33%) 0 0,
+        linear-gradient(225deg, var(--bg-cream) 33.33%, transparent 33.33%) 0 0;
+    background-color: var(--gold-3);
+    background-size: 18px 18px;
+    background-repeat: repeat-x;
+}
+
+.ornament-zigzag.bottom {
+    background:
+        linear-gradient(315deg, var(--bg-cream) 33.33%, transparent 33.33%) 0 0,
+        linear-gradient(45deg, var(--bg-cream) 33.33%, transparent 33.33%) 0 0;
+    background-color: var(--gold-3);
+    background-size: 18px 18px;
+    background-repeat: repeat-x;
+}
+
+/* =============================================
+   BISMILLAH & DOA
+   ============================================= */
+.bismillah {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 700;
+    text-align: center;
+    color: var(--maroon);
+    margin-bottom: 14px;
+}
+
+.doa {
+    font-size: 13px;
+    line-height: 1.9;
+    text-align: center;
+    color: var(--text-mid);
+    font-style: italic;
+    padding: 0 8px;
+}
+
+/* =============================================
+   JUDUL KHITANAN
+   ============================================= */
+.title-khitanan {
+    position: relative;
+    background: var(--maroon);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-style: italic;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-align: center;
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    box-shadow: 0 4px 14px rgba(90, 46, 46, 0.3);
+}
+
+.title-ornament {
+    font-size: 12px;
+    color: var(--gold-2);
+    opacity: 0.8;
+}
+
+/* =============================================
+   FOTO & NAMA
+   ============================================= */
+.photo-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px 0;
+}
+
+/* Pita horizontal emas di belakang foto */
+.photo-ribbon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38%;
+    height: 22px;
+    background: var(--gold-gradient-h);
+    border-radius: 3px;
+    z-index: 0;
+}
+.photo-ribbon.left { left: 0; border-radius: 0 3px 3px 0; }
+.photo-ribbon.right { right: 0; border-radius: 3px 0 0 3px; }
+
+.photo-ring-outer {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: var(--gold-gradient);
+    padding: 6px;
+    box-shadow: 0 6px 22px rgba(139, 105, 20, 0.4);
+    z-index: 1;
+    position: relative;
+}
+
+.photo-ring-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid white;
+    overflow: hidden;
+    background: var(--bg-cream-dark);
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+}
+
+.photo-frame {
+    width: 100%;
+    height: 100%;
+}
+
+.name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--maroon);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.parents {
+    text-align: center;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--text-mid);
+}
+.parents strong { color: var(--text-dark); }
+
+/* =============================================
+   SALAM & PENGANTAR
+   ============================================= */
+.salam {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    text-align: center;
+    color: var(--maroon);
+    margin-bottom: 14px;
+}
+
+.pengantar {
+    font-size: 13px;
+    line-height: 1.85;
+    text-align: center;
+    color: var(--text-mid);
+    padding: 0 4px;
+}
+
+/* =============================================
+   DETAIL ACARA
+   ============================================= */
+.event-details {
+    border: 1.5px solid var(--gold-1);
+    border-radius: 10px;
+    padding: 20px 16px;
+    background: var(--bg-cream-dark);
+}
+
+.event-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 20px;
+}
+
+.event-box {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+}
+
+.event-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--maroon);
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.event-icon {
+    font-size: 26px;
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.event-value {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text-dark);
+}
+.event-value strong { color: var(--maroon); font-size: 14px; }
+.event-value em { font-size: 12px; color: var(--text-mid); }
+
+.event-divider {
+    width: 1.5px;
+    height: 90px;
+    background: var(--gold-gradient);
+    flex-shrink: 0;
+    border-radius: 2px;
+}
+
+/* Kotak lokasi */
+.location-box {
+    border-top: 1.5px dashed var(--gold-1);
+    padding-top: 16px;
+    text-align: center;
+}
+
+.location-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--maroon);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+.location-label i {
+    margin-right: 4px;
+}
+
+.location-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-dark);
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.maps-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--maroon);
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 20px;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(90, 46, 46, 0.3);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    margin-top: 2px;
+}
+
+.maps-btn:active {
+    transform: scale(0.96);
+    box-shadow: 0 2px 6px rgba(90, 46, 46, 0.2);
+}
+
+/* =============================================
+   FOOTER / PENUTUP
+   ============================================= */
+.footer-block {
+    text-align: center;
+    padding: 8px 0 16px;
+    border-top: 1px solid rgba(223, 194, 106, 0.4);
+}
+
+.footer-block p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-mid);
+    margin-bottom: 14px;
+}
+
+.salam-penutup {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--maroon);
+    margin-bottom: 16px;
+}
+
+.ttd-label {
+    font-size: 13px;
+    color: var(--text-mid);
+    margin-bottom: 4px !important;
+}
+
+.ttd-name {
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 0 !important;
+}
+
+/* =============================================
+   RESPONSIVE TWEAK (HP KECIL)
+   ============================================= */
+@media (max-width: 360px) {
+    .cover-name { font-size: 22px; }
+    .bismillah { font-size: 19px; }
+    .name { font-size: 22px; }
+    .title-khitanan { font-size: 26px; }
+    .photo-ring-outer { width: 165px; height: 165px; }
+    .cover-photo-ring { width: 175px; height: 175px; }
+}
+
+/* =============================================
+   REDUCED MOTION
+   ============================================= */
+@media (prefers-reduced-motion: reduce) {
+    .section-block.anim {
+        transition: none;
+        opacity: 1;
+        transform: none;
+    }
+}
